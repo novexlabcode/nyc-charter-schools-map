@@ -342,7 +342,7 @@
         <li><b>Success Academy school count (cross-check).</b> Success Academy job posting describing its "network of 59 schools." <a href="https://job-boards.greenhouse.io/successacademycharterschool/jobs/4976197008" target="_blank" rel="noopener">Success Academy careers</a></li>
         <li><b>Charters vs. campuses citywide (cross-check).</b> New York City Charter School Center, 2026–27 back-to-school release (286 charters, about 424 campuses). <a href="https://nyccharterschools.org/?p=17203" target="_blank" rel="noopener">NYC Charter School Center</a></li>
         <li><b>Borough outlines.</b> NYC Department of City Planning borough boundaries, simplified. <a href="https://www.nyc.gov/site/planning/data-maps/open-data/districts-download-metadata.page" target="_blank" rel="noopener">NYC Planning open data</a></li>
-        <li><b>Map.</b> <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> 1.9.4; basemap tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>.</li>
+        <li><b>Map.</b> <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> 1.9.4; street map tiles © Esri (World Light Gray Canvas), with data from HERE, Garmin and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</li>
       </ol>
       <h2>Next steps with more time</h2>
       <ul class="checks">
@@ -422,10 +422,14 @@ map.createPane("land"); map.getPane("land").style.zIndex = 150;
 L.geoJSON(BORO_GEO,{pane:"land", interactive:false, style:{color:"#b9c2cf", weight:1, fillColor:"#f4f2ee", fillOpacity:1}}).addTo(map);
 const LABELS = {Manhattan:[40.775,-73.968],Bronx:[40.862,-73.805],Brooklyn:[40.615,-74.005],Queens:[40.70,-73.80],"Staten Island":[40.58,-74.15]};
 Object.entries(LABELS).forEach(([n,ll])=>L.marker(ll,{pane:"land", interactive:false, icon:L.divIcon({className:"boro-label", html:n, iconSize:[110,16], iconAnchor:[55,8]})}).addTo(map));
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
-  maxZoom:19, subdomains:"abcd",
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+// Street map tiles: Esri World Light Gray Canvas (no API key needed, works from GitHub Pages or a local file)
+const tiles = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
+  maxZoom:16, maxNativeZoom:16,
+  attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
 }).addTo(map);
+// Safety net: if the tile service refuses requests, drop it so the built-in borough map shows instead of broken images
+let tileErrors = 0;
+tiles.on("tileerror", ()=>{ if(++tileErrors >= 4 && map.hasLayer(tiles)) map.removeLayer(tiles); });
 
 const legend = L.control({position:"bottomright"});
 legend.onAdd = ()=>{ const d=L.DomUtil.create("div","legend");
