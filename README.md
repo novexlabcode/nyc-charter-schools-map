@@ -2,7 +2,7 @@
 
 An interactive map and analysis of all 281 charter schools in New York City's five boroughs (2024–25 school year).
 
-**Live map:** https://novexlabcode.github.io/nyc-charter-schools-map/index.html
+**Live map:** https://novexlabcode.github.io/nyc-charter-schools-map
 
 ## Key findings
 - **15.1%** of NYC public school students attend a charter school (147,203 of 973,925).
