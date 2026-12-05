@@ -59,4 +59,4 @@ These checks are recomputed live on the page (Data & method tab).
 9. Charters vs. campuses citywide: [NYC Charter School Center, 2026–27](https://nyccharterschools.org/?p=17203)
 
 ## Built with
-One self-contained HTML file: [Leaflet](https://leafletjs.com/) for the map, CARTO / OpenStreetMap basemap tiles, and plain JavaScript. No build step.
+One self-contained HTML file: [Leaflet](https://leafletjs.com/) for the map, OpenStreetMap street tiles (no API key needed), and plain JavaScript. No build step.
